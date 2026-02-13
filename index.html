@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Windows XP Ultimate Clone</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="os">
+      <section id="boot-screen" class="screen active">
+        <div class="boot-content">
+          <h1>Microsoft Windows XP</h1>
+          <div class="boot-bar"><span id="boot-progress"></span></div>
+          <p>Starting Windows...</p>
+        </div>
+      </section>
+
+      <section id="login-screen" class="screen">
+        <div class="login-panel">
+          <h2>Welcome</h2>
+          <button id="login-btn" class="xp-btn primary">Log on as Administrator</button>
+        </div>
+      </section>
+
+      <section id="desktop-screen" class="screen">
+        <div id="desktop" class="theme-bliss">
+          <div class="desktop-icons" id="desktop-icons"></div>
+
+          <aside id="start-menu" class="hidden">
+            <div class="start-header">Administrator</div>
+            <div class="start-columns">
+              <div class="start-left">
+                <button data-open="internet-explorer">Internet Explorer</button>
+                <button data-open="media-player">Windows Media Player</button>
+                <button data-open="picture-viewer">Picture and Fax Viewer</button>
+                <button data-open="my-documents">My Documents</button>
+              </div>
+              <div class="start-right">
+                <button data-open="control-panel">Control Panel</button>
+                <button data-open="my-computer">My Computer</button>
+                <button data-open="network-connections">Network Connections</button>
+                <button id="shutdown-btn">Turn Off Computer</button>
+              </div>
+            </div>
+          </aside>
+
+          <footer id="taskbar">
+            <button id="start-button">Start</button>
+            <div id="taskbar-buttons"></div>
+            <div id="clock" title="Date and time">--:--</div>
+          </footer>
+        </div>
+      </section>
+
+      <section id="shutdown-screen" class="screen">
+        <div class="shutdown-panel">
+          <h2>Windows is shutting down...</h2>
+          <button id="restart-btn" class="xp-btn">Restart</button>
+        </div>
+      </section>
+    </main>
+
+    <template id="window-template">
+      <section class="window hidden">
+        <header class="window-titlebar">
+          <span class="title"></span>
+          <div>
+            <button class="win-btn minimize">_</button>
+            <button class="win-btn close">✕</button>
+          </div>
+        </header>
+        <div class="window-content"></div>
+      </section>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
